@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .loader {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32px;
+      font-weight: bold;
+      color: #ec4899;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: .3 }
+      50% { opacity: 1 }
+      100% { opacity: .3 }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100">
+
+  <!-- 🔄 LOADING -->
+  <div id="loading" class="loader">
+    Loading...
+  </div>
+
+  <!-- Add Product Card -->
+  <div class="bg-white p-6 rounded-2xl shadow-xl w-full max-w-md mb-6">
+    <h1 class="text-2xl font-bold text-center mb-4 text-indigo-600">
+      Add Product
+    </h1>
+
+    <input id="hotel" class="w-full border rounded px-3 py-2 mb-2" placeholder="Hotel name">
+    <input id="foodname" class="w-full border rounded px-3 py-2 mb-2" placeholder="Food name">
+    <input id="price" class="w-full border rounded px-3 py-2 mb-2" placeholder="Price">
+    <input id="time" class="w-full border rounded px-3 py-2 mb-2" placeholder="Delivery time">
+    <input id="quantity" class="w-full border rounded px-3 py-2 mb-2" placeholder="Quantity">
+    <input id="location" class="w-full border rounded px-3 py-2 mb-2" placeholder="Location">
+    <input id="imageUrl" class="w-full border rounded px-3 py-2 mb-4" placeholder="Image URL">
+
+    <button onclick="product()"
+      class="w-full bg-indigo-600 text-white py-2 rounded-xl hover:bg-indigo-700">
+      🚀 Add Product
+    </button>
+  </div>
+
+  <!-- Show Products -->
+  <div id="showData" class="w-full max-w-md space-y-3"></div>
+
+  <script>
+    // ⏳ 2 sec loading, phir form show
+    setTimeout(() => {
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("formPage").classList.remove("hidden");
+    }, 2000);
+  </script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
